@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Austen word finder</title>
+<meta name="claude:search" content="A searchable concordance of Jane Austen's complete works. Type a word or phrase to see every full sentence that uses it, with book, chapter and approximate page, plus counts per book. Includes a glossary with dictionary meanings and Regency notes, and a study list with flashcards. Dark, near-black page with russet and gold blossoms and Garamond type.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1110">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{--bg:#0f1110;--olive:#332d24;--deep:#3b1c13;--rust:#6a321e;--tan:#906b4e;--ink:#eee1d1;--soft:#b49b85;--gold:#d8ae84;--line:#2a2620}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#0f1110;scrollbar-color:#6a321e #0f1110}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'EB Garamond',Garamond,Georgia,serif;overflow-x:clip}
+header,main{padding-inline:max(20px,calc((100vw - 1080px)/2))}
+header{padding-block:clamp(48px,8vw,92px) 0;background:linear-gradient(0deg,#0f1110,#0f111000 45%),linear-gradient(90deg,#0f1110 22%,#0f111000 78%),url(flowers.svg) right center/cover #0f1110}
+h1,h2{font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,60px);margin-bottom:24px}
+h2{font-size:clamp(38px,6vw,56px);overflow-wrap:anywhere}
+input,select,button{font:inherit;font-size:17px;color:inherit;min-height:44px;border-radius:99px;border:1px solid var(--olive);background:none}
+button{cursor:pointer;padding:6px 16px;transition:background-color .15s,color .15s,border-color .15s}
+form{display:flex;max-width:560px;background:#1a1916;border:1px solid var(--tan);border-radius:99px;padding:4px}
+form:focus-within{border-color:var(--gold)}
+#q{flex:1;border:0;outline:0;padding:4px 18px;font-size:20px}
+#go{background:var(--rust);border:0;padding-inline:24px}#go:hover{background:#83402a}
+::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{display:flex;gap:28px;margin-top:22px}
+nav a{color:var(--soft);text-decoration:none;padding:9px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
+main{padding-block:36px 80px}
+.note{margin:10px 0 0;max-width:62ch}.soft{color:var(--soft);font-size:17px}
+main a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px 64px;align-items:start}
+.bar{display:grid;grid-template-columns:1fr auto;width:100%;min-height:40px;align-items:center;text-align:left;border:0;border-radius:0;padding:4px 0;gap:0 8px;line-height:1.3;color:var(--soft)}
+.bar i{grid-column:1/-1;height:2px;background:var(--line)}.bar i b{display:block;height:100%;background:var(--tan)}
+.bar:hover:enabled,.bar[aria-pressed=true]{color:var(--ink)}.bar[aria-pressed=true] i b{background:#c9633a}.bar:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chips button{color:var(--soft);padding:4px 16px}.chips button:hover{border-color:var(--tan);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--rust);color:var(--ink)}
+ol{list-style:none;margin:0;padding:0}
+#lines li{padding:20px 0;border-top:1px solid var(--line)}#lines li:first-child{border:0;padding-top:4px}
+#lines p{margin:0 0 4px;max-width:64ch;font-size:20px;overflow-wrap:anywhere}
+mark{background:var(--rust);color:#fbeedd;padding:0 5px 1px;border-radius:5px}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:16px;color:var(--soft)}
+.where button{border:0;border-radius:4px;padding:0;color:var(--gold);font-size:16px}.where button:hover{text-decoration:underline;text-underline-offset:4px}
+.open p{color:var(--soft)}.open p span{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:22px 0 14px}.tools input[type=search]{flex:1 1 200px;padding:6px 18px}
+select{padding:6px 14px}option{color:var(--ink);background:#1a1916}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;color:var(--soft)}.tools label input{width:18px;min-height:18px;margin:0;accent-color:#c9633a}
+#letters{display:flex;overflow-x:auto;scrollbar-width:none;justify-content:space-between}
+#letters button{flex:0 0 auto;min-width:40px;padding:4px;border-color:transparent;color:var(--soft)}#letters button:hover{color:var(--ink)}#letters button[aria-pressed=true]{background:var(--rust);color:var(--ink)}
+#words li a{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;align-items:baseline;gap:0 20px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+#words b{font-weight:500;font-size:20px;overflow-wrap:anywhere}#words a:hover b{color:var(--gold)}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}#save{border-color:var(--tan);color:var(--gold)}#save[aria-pressed=true]{background:var(--deep);border-color:var(--rust);color:var(--ink)}
+.means{list-style:none;margin:8px 0 0;padding:0;max-width:66ch}.means li{padding:2px 0}.means i{color:var(--gold)}
+#card{margin:24px 0 32px;padding:clamp(22px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,var(--deep),#1d1512)}
+h3{font:500 clamp(34px,5vw,48px)/1.05 'Cormorant Garamond','EB Garamond',Georgia,serif;margin:0 0 12px;overflow-wrap:anywhere}#card p{margin:0;max-width:62ch}#cback{margin-top:14px}#card .chips button{border-color:var(--tan);color:var(--ink)}
+#saved li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto auto;align-items:center;gap:0 20px;padding:6px 0;border-top:1px solid var(--line)}#saved a{font-size:20px;overflow-wrap:anywhere;text-decoration:none}#saved button{border-color:transparent;color:var(--soft)}#saved button:hover{color:var(--ink)}
+#credit{margin:48px 0 0;font-size:15px}
+.more{display:block;margin:24px auto 0;padding-inline:28px;color:var(--gold)}.more:hover{border-color:var(--tan)}
+@media(max-width:760px){
+header{padding-top:176px;background:linear-gradient(0deg,#0f1110 46%,#0f111000 88%),url(flowers.svg) 82% top/auto 270px no-repeat #0f1110}
+h1{margin-bottom:18px}main{padding-top:28px}
+.cols{grid-template-columns:minmax(0,1fr)}
+#books{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+.bar{flex:none;width:auto;min-height:44px;display:flex;border:1px solid var(--olive);border-radius:99px;padding:4px 16px;white-space:nowrap}.bar i,.bar:disabled{display:none}
+.bar[aria-pressed=true]{background:var(--deep);border-color:var(--rust)}
+#words li a{grid-template-columns:minmax(0,1fr) auto}#saved li{grid-template-columns:minmax(0,1fr) auto auto;gap:0 8px}#saved .def{grid-column:1/-1;grid-row:2;padding-bottom:6px}nav{gap:22px}#words .def{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+<h1>Austen word finder</h1>
+<form id="find"><input type="search" id="q" aria-label="Word or phrase" placeholder="A word, a phrase, or agree*" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="go">Find</button></form>
+<nav><a href="#word-sensible" id="tabFind">Sentences</a><a href="#glossary" id="tabGloss">Glossary</a><a href="#study" id="tabStudy">Study list</a></nav>
+</header>
+<main>
+<p id="wait" role="status">Opening the ten books…</p>
+<section id="result" hidden>
+<div class="title"><h2 id="head"></h2><button id="save" aria-pressed="false">Save word</button></div><p class="note" id="note"></p><ul class="means" id="means"></ul><p class="note soft" id="sum" role="status"></p>
+<div class="chips" id="forms"></div>
+<div class="cols" id="cols" style="margin-top:28px"><div id="books"></div><div><ol id="lines"></ol><button class="more" id="moreLines">Show more sentences</button></div></div>
+<p class="note soft" style="margin-top:32px">The epub has no printed page numbers, so pages are counted at 300 words each from the start of each book. They won't match a paper edition exactly.</p>
+</section>
+<section id="gloss" hidden>
+<h2>Glossary</h2><p class="note soft" id="gsum" role="status"></p>
+<div class="tools"><input type="search" id="gq" aria-label="Filter words" placeholder="Filter words" autocomplete="off" autocapitalize="none">
+<select id="gsort" aria-label="Order"><option value="az">A to Z</option><option value="most">Most used</option><option value="least">Least used</option></select>
+<label><input type="checkbox" id="gnote">Only Austen-era notes</label><label><input type="checkbox" id="gname">Include names</label></div>
+<div id="letters"></div><ol id="words" style="margin-top:18px"></ol><button class="more" id="moreWords">Show more words</button>
+</section>
+<section id="studyPane" hidden>
+<h2>Study list</h2><p class="note soft" id="ssum" role="status"></p>
+<div id="card" hidden><h3 id="cword"></h3><p id="cline"></p><p class="soft" id="cwhere"></p><div id="cback"></div>
+<div class="chips"><button id="cshow">Show meaning</button><button id="cagain">Still learning</button><button id="cknow">I know this</button></div></div>
+<ol id="saved"></ol><p class="note soft" id="where"></p>
+</section>
+<p class="soft" id="credit">Meanings from WordNet 3.0, © 2006 Princeton University. The Austen-era notes were written by Claude.</p>
+</main>
+<script src="data.js" defer></script><script src="notes.js" defer></script><script src="meanings.js" defer></script><script src="study.js" defer></script><script src="engine.js" defer></script><script src="app.js" defer></script>
+</body></html>
