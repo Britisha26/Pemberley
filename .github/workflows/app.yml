@@ -1,0 +1,35 @@
+name: Check the app
+on:
+  push:
+    branches: [main]
+    paths: ['lib/**', 'test/**', 'ios/**', 'assets/**', 'site/*.js', 'pubspec.*', '.github/workflows/app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Flutter
+        run: |
+          git clone --depth 1 -b 3.50.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build ios --simulator --debug
+      - name: Open it on a simulated iPhone
+        run: |
+          id=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$id" com.tisha.pemberley
+          sleep 45
+          xcrun simctl io "$id" screenshot iphone.png
+          xcrun simctl spawn "$id" launchctl list | grep com.tisha.pemberley
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iphone
+          path: iphone.png

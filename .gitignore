@@ -2,3 +2,9 @@
 __pycache__/
 node_modules/
 .env
+.DS_Store
+.dart_tool/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+/build/

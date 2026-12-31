@@ -16,6 +16,17 @@ Search a word, a phrase (`in want of`) or a pattern (`agree*`).
 
 The Study list saves words. It is kept in the browser you use.
 
+## The Android and iPhone app
+
+The app in `lib/` is written in Dart with Flutter. It reads the website's own `site/data.js`, `site/notes.js` and `site/meanings.js`, so there is one copy of the text. It needs no internet, except to look a word up in Wiktionary. Its study list is kept on the phone and is separate from the website's.
+
+Beyond the website, it has the books themselves to read (tap where a sentence comes from to open the chapter there), a word of the day, sharing, and a study list that brings back words you know after 1, 3, 7, 21 and then 60 days. Hold a word and choose Look up to search for it.
+
+- Android: `flutter build apk --release`, then install `build/app/outputs/flutter-apk/app-release.apk`.
+- iPhone: `flutter build ipa`, on a Mac with Xcode set up and an Apple developer account.
+- `flutter test` checks the search against the website's. After changing anything in `site/`, run `node tool/expected.mjs` first.
+- `tool/icon.sh` makes the icons from `site/icon-512.png`.
+
 ## Changing things
 
 - Meanings come from WordNet 3.0: `python build_meanings.py path/to/wordnet`.
