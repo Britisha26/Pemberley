@@ -154,6 +154,7 @@
   // On a web address of your own, this makes the site installable and usable offline.
   if (/^https?:$/.test(location.protocol) && self === top && !/claude/.test(location.hostname)) {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'manifest.webmanifest' }));
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'apple-touch-icon', href: 'icon-180.png' }));
     navigator.serviceWorker?.register('sw.js').catch(() => {});
   }
 }

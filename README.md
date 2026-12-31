@@ -4,9 +4,10 @@ A word finder for Jane Austen. Search any word or phrase in her novels, shorter 
 
 ## Opening it
 
+- **Online:** https://britisha26.github.io/Pemberley/
 - **Laptop:** double-click `austen-offline.html`. No internet needed.
 - **Android phone, offline:** copy `austen-offline.html` to the phone and open it with Chrome.
-- **Installable app:** put the contents of `site/` on any https web host, open it on the phone and choose "Add to Home Screen". It then works offline.
+- **Phone app:** open the online address on your phone and choose "Add to Home Screen" or "Install app". It then works offline.
 
 Search a word, a phrase (`in want of`) or a pattern (`agree*`).
 `glossary.csv` lists every word and opens in Excel.
