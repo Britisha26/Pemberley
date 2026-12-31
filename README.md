@@ -1,6 +1,6 @@
 # Pemberley
 
-*Wherein every word of Miss Austen’s may be sought and found.*
+*Where Miss Austen’s parlance may be sought and found*
 
 Search any word or phrase in Jane Austen’s novels, shorter works and juvenilia, and see every full sentence that uses it, with book, chapter and approximate page. It includes a glossary with meanings and a flashcard study list.
 
