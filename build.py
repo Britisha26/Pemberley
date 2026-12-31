@@ -95,6 +95,7 @@ def main():
         if i in WORKS:
             work = WORKS[i]
         pars = [p for p in (clean(x) for x in re.findall(r"<p\b.*?</p>", body, re.S)) if p]
+        pars = [p for p in pars if not re.fullmatch(r"H\d anchor", p)]  # stray label in the epub
         # In the juvenilia a heading may carry real text (subtitles, dedications).
         if work and head and not head.startswith("CHAPTER"):
             pars.insert(0, head)

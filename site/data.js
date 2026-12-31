@@ -3787,7 +3787,6 @@ globalThis.AUSTEN_BOOKS = [
 ["“And how impossible in others!”"],
 ["“But why should you wish to persuade me that I feel more than I acknowledge?”"],
 ["“That is a question which I hardly know how to answer.", "We all love to instruct, though we can teach only what is not worth knowing.", "Forgive me; and if you persist in indifference, do not make me your confidante.”"],
-["H2 anchor"],
 ]},
 {"name":"Chapter 55","pars":[
 ["A few days after this visit, Mr. Bingley called again, and alone.", "His friend had left him that morning for London, but was to return home in ten days time.", "He sat with them above an hour, and was in remarkably good spirits.", "Mrs. Bennet invited him to dine with them; but, with many expressions of concern, he confessed himself engaged elsewhere."],
