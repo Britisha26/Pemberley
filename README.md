@@ -2,7 +2,7 @@
 
 *Where Miss Austen’s parlance may be sought and found*
 
-Search any word or phrase in Jane Austen’s novels, shorter works and juvenilia, and see every full sentence that uses it, with book, chapter and approximate page. It includes a glossary with meanings and a flashcard study list.
+Search any word or phrase in Jane Austen’s novels, shorter works and juvenilia, and see every full sentence that uses it, with book, chapter and paragraph. It includes a glossary with meanings and a flashcard study list.
 
 ## Opening it
 
@@ -26,7 +26,7 @@ The Study list saves words. It is kept in the browser you use.
 - `node check.mjs` compares the index with a plain text scan.
 - `node export_glossary.mjs` rewrites `glossary.csv`.
 
-The epub has no page numbers. Pages are counted at 300 words each, per book.
+Places are given as chapter and paragraph, because page numbers differ between editions. Titles are not counted as paragraphs.
 
 ## Credits
 

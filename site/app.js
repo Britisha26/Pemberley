@@ -20,6 +20,8 @@
     return out + esc(text.slice(at));
   };
 
+  const place = s => `${E.books[s.book].chapters[s.chapter].name}, ${s.number ? 'paragraph ' + s.number : 'title'}`;
+
   function open(query) {
     const list = E.tokens(query).map(E.normal);
     $('q').value = query;
@@ -63,7 +65,7 @@
     $('lines').innerHTML = all.slice(0, shown).map(id => {
       const s = E.sents[id], b = E.books[s.book];
       const long = b.chapters[s.chapter].pars[s.par].length > 1;
-      return `<li data-s="${id}"><p>${marked(s.text, view)}</p><div class="where"><span><cite>${esc(b.title)}</cite>, ${esc(b.chapters[s.chapter].name)}, about page ${s.page}</span>${long ? '<button data-par aria-expanded="false">Show paragraph</button>' : ''}</div></li>`;
+      return `<li data-s="${id}"><p>${marked(s.text, view)}</p><div class="where"><span><cite>${esc(b.title)}</cite>, ${esc(place(s))}</span>${long ? '<button data-par aria-expanded="false">Show paragraph</button>' : ''}</div></li>`;
     }).join('');
     $('moreLines').hidden = all.length <= shown;
     $('moreLines').textContent = `Show more (${(all.length - shown).toLocaleString()} left)`;
@@ -103,7 +105,7 @@
     const at = E.get(card).at, s = E.sents[at[turn % at.length]], b = E.books[s.book];
     $('cword').textContent = card;
     $('cline').innerHTML = marked(s.text, { on: new Set([card]) });
-    $('cwhere').textContent = `${b.title}, ${b.chapters[s.chapter].name}, about page ${s.page}`;
+    $('cwhere').textContent = `${b.title}, ${place(s)}`;
     const note = Object.hasOwn(NOTES, card) ? `<p>In Austen: ${esc(NOTES[card])}.</p>` : '';
     $('cback').innerHTML = show ? note + `<ul class="means">${means(card)}</ul>` || '' : '';
     if (show && !$('cback').textContent) $('cback').textContent = 'No meaning on file. Open the word to look it up in Wiktionary.';

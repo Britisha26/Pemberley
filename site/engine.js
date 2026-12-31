@@ -1,5 +1,5 @@
 // Tokenises the books and answers word lookups. Used by the page and by export_glossary.mjs.
-globalThis.AustenEngine = function (books, wordsPerPage = 300) {
+globalThis.AustenEngine = function (books) {
   const TOKEN = /[A-Za-z0-9À-ÖØ-öø-ÿ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g; // faster than \p{L}; covers all the epub's letters
   // Contractions of "is" keep their 's; every other 's is a possessive and is dropped.
   const KEEP_S = new Set(["it's", "that's", "he's", "she's", "there's", "here's", "what's", "who's", "let's", "where's", "how's"]);
@@ -9,17 +9,16 @@ globalThis.AustenEngine = function (books, wordsPerPage = 300) {
   };
   const tokens = s => s.match(TOKEN) || [];
 
-  const sents = [];            // {text, book, chapter, par, page}
+  const sents = [];            // {text, book, chapter, par, number}; number counts paragraphs from 1, 0 for a title
   const ids = new Map();       // word -> id
   const words = [];            // id -> {word, count, perBook, lower, midCap, at:[sentence ids]}
   const seen = new Map();      // spelling as printed -> id, so each spelling is normalised once
   const stream = [];           // every token in order, as word ids
   const offset = [];           // sentence id -> where it starts in stream
   books.forEach((book, b) => {
-    let read = 0;
     book.chapters.forEach((ch, c) => ch.pars.forEach((par, p) => par.forEach(text => {
       const s = sents.length;
-      sents.push({ text, book: b, chapter: c, par: p, page: Math.floor(read / wordsPerPage) + 1 });
+      sents.push({ text, book: b, chapter: c, par: p, number: ch.titles?.includes(p) ? 0 : p + 1 - (ch.titles || []).filter(t => t < p).length });
       offset.push(stream.length);
       tokens(text).forEach((raw, i) => {
         let hit = seen.get(raw);
@@ -36,10 +35,9 @@ globalThis.AustenEngine = function (books, wordsPerPage = 300) {
         w.count++; w.perBook[b]++;
         if (!hit.cap) w.lower++; else if (i) w.midCap++;
         if (w.at[w.at.length - 1] !== s) w.at.push(s);
-        stream.push(id); read++;
+        stream.push(id);
       });
     })));
-    book.pages = Math.ceil(read / wordsPerPage);
   });
   offset.push(stream.length);
   for (const w of words) w.name = !w.lower && w.midCap > 0 && w.word !== 'i';

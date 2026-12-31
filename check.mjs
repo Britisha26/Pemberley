@@ -13,5 +13,4 @@ const p = E.phrase(['universally', 'acknowledged']); console.log('phrase', p.cou
 console.log('words', E.words.length, 'total', E.total, 'names', E.words.filter(w => w.name).length);
 for (const w of ['evening', 'loved', 'pity', 'hoping', 'marry', 'please', 'use', 'chose']) console.log(w, '->', E.forms(w).join(' '));
 console.log('agree* ->', E.matching('agree*').join(' ')); console.log('near sensable ->', E.near('sensable').join(' '));
-console.log('pages', E.books.map(b => b.title + ' ' + b.pages).join(', '));
 console.log('notes for words not in the books:', Object.keys(AUSTEN_NOTES).filter(w => !E.has(w)).join(' ') || 'none');
