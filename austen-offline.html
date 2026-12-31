@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Austen word finder</title>
+<title>Pemberley</title>
 <meta name="claude:search" content="A searchable concordance of Jane Austen's complete works. Type a word or phrase to see every full sentence that uses it, with book, chapter and approximate page, plus counts per book. Includes a glossary with dictionary meanings and Regency notes, and a study list with flashcards. Dark, near-black page with russet and gold blossoms and Garamond type.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f1110">
@@ -15,7 +15,8 @@ body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:19px/
 header,main{padding-inline:max(20px,calc((100vw - 1080px)/2))}
 header{padding-block:clamp(48px,8vw,92px) 0;background:linear-gradient(0deg,#0f1110,#0f111000 45%),linear-gradient(90deg,#0f1110 22%,#0f111000 78%),var(--art) right center/cover #0f1110}
 h1,h2{font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(38px,6vw,60px);margin-bottom:24px}
+h1{font-size:clamp(46px,7.5vw,76px)}
+#motto{margin:8px 0 26px;font-style:italic;font-size:21px;line-height:1.35;color:var(--gold);text-wrap:balance}
 h2{font-size:clamp(38px,6vw,56px);overflow-wrap:anywhere}
 input,select,button{font:inherit;font-size:17px;color:inherit;min-height:44px;border-radius:99px;border:1px solid var(--olive);background:none}
 button{cursor:pointer;padding:6px 16px;transition:background-color .15s,color .15s,border-color .15s}
@@ -61,7 +62,7 @@ h3{font:500 clamp(34px,5vw,48px)/1.05 'Cormorant Garamond','EB Garamond',Georgia
 .more{display:block;margin:24px auto 0;padding-inline:28px;color:var(--gold)}.more:hover{border-color:var(--tan)}
 @media(max-width:760px){
 header{padding-top:176px;background:linear-gradient(0deg,#0f1110 46%,#0f111000 88%),var(--art) 82% top/auto 270px no-repeat #0f1110}
-h1{margin-bottom:18px}main{padding-top:28px}
+#motto{margin:6px 0 20px;font-size:19px}main{padding-top:28px}
 .cols{grid-template-columns:minmax(0,1fr)}
 #books{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
 .bar{flex:none;width:auto;min-height:44px;display:flex;border:1px solid var(--olive);border-radius:99px;padding:4px 16px;white-space:nowrap}.bar i,.bar:disabled{display:none}
@@ -70,7 +71,8 @@ h1{margin-bottom:18px}main{padding-top:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header>
-<h1>Austen word finder</h1>
+<h1>Pemberley</h1>
+<p id="motto">Wherein every word of Miss Austen’s may be sought and found.</p>
 <form id="find"><input type="search" id="q" aria-label="Word or phrase" placeholder="A word, a phrase, or agree*" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="go">Find</button></form>
 <nav><a href="#word-sensible" id="tabFind">Sentences</a><a href="#glossary" id="tabGloss">Glossary</a><a href="#study" id="tabStudy">Study list</a></nav>
 </header>
